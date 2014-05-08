@@ -38,6 +38,12 @@ If you should ever need to remove VSGenero and are unable to start Visual Studio
     * use Insert Spaces
 
 # Editor Functionality
+## Creating a new file
+To create a new file within Visual Studio, go to '''File -> New -> File...'''. When the New File dialog opens, select '''Genero''' under Installed Templates. This page gives you the option of creating a 4GL file or PER file.
+
+## Opening a file
+To open a file, simply select any .4gl or .per file from within Visual Studio. This includes opening via the Source Control explorer. ''Note:'' If a file is opened from within the Source Control explorer, it will automatically check out the file if any changes were made. If a file is opened in Source Control explorer and it doesn't currently reside in your workspace, the file is copied from the source control server to a temp directory on your machine, and is Read Only in the editor.
+
 ## Syntax Highlighting
 The syntax highlighting scheme used for Genero files is the same as the one used from the core Visual Studio languages (C#, C/C++, Visual Basic, etc.). (<xr id="syntax_highlighting"/>) If you want to change the colors for any reason, go to '''Tools -> Options...''' and select the '''Environment -> Fonts and Colors''' option page. You will want to select "Show settings for:" as "Text Editor" and then change the background, foreground, and font on the following items:
 * Comment
