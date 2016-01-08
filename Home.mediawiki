@@ -1,6 +1,6 @@
 VSGenero is an extension for Visual Studio providing support for the Genero BDL (Business Development Language). The goal of VSGenero is to provide en experience similar to the C# editor in Visual Studio.
 
-'''WARNING: VSGenero is not a mature product, and therefore does have bugs. It is relatively stable, but if you are not comfortable with using a product in its early stages (i.e. alpha?), you may want stick with a more mature editor. However, any assistance with beta testing is greatly appreciated!'''
+'''Please note: this documentation is out of date. It will be updated in the near future.'''
 
 =Release Notes=
 {| class="wikitable"
