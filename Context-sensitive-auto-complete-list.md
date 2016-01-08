@@ -21,4 +21,18 @@ For details and an example of modifying the context map, see [Details](#Details)
 After you're done making changes, open Tools -> Options..., and then go to Text Editor -> Genero4GL -> Intellisense. Click "Reload completion contexts". The latest changes should now be loaded into Visual Studio. If you're confident that your changes work correctly and you'd like to contribute your changes to the VSGenero project, create a Pull Request to submit your change(s) for review.
 
 ### Details
-TODO
+The context completion map contains the following items.
+#### ContextEntry
+This element contains each map item's key information. In addition to one or more ContextPossibility elements, it has the following attributes:
+
+1. **Entry** - the TokenKind or TokenCategory just prior to the location at which the user is typing.
+2. **Type** - this value must be either "keyword" or "category". In reality, "keyword" is a bit of a generalization, since it also accounts for symbol tokens. However, you follow these rules:
+   * **"keyword"** - corresponds with entries in the TokenKind enumeration in <https://github.com/gregfullman/VSGenero/blob/master/VSGenero/Analysis/Parsing/TokenKind.cs>. Keep in mind that enumeration values that end with "Keyword" are entered in the context map as that value without "Keyword" at the end. Otherwise, the same enumeration names can be used.
+   * **"category"** - corresponds with entries in the TokenCategory enumeration in <https://github.com/gregfullman/VSGenero/blob/master/VSGenero/Analysis/Parsing/TokenCategory.cs>. Note that some of the categories really have no significance with respect to context completion.
+
+#### ContextPossibility
+This element must contain one or more unique elements described below:
+
+1. **SingleTokens** - defines single keyword tokens that should be included in the completion list for this context. Each keyword should be included in a Token element.
+2. **ContextSetProviders** - defines provider functions that should include additional entries in the completion list. For example, the GetVariables provider function retrieves all variables that would apply in the current context (i.e. global, module, and local variables). The complete set of available provider functions is listed in <https://github.com/gregfullman/VSGenero/blob/master/VSGenero/CompletionContextSchema.xsd>
+3. **BackwardSearchItems** - defines a set of "backward search scopes" that will be used to further identify the current context. These search scopes are used to disambiguate the current context by search backward past the ContextEntry's key.
