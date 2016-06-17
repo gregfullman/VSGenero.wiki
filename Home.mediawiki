@@ -8,6 +8,10 @@ VSGenero is an extension for Visual Studio providing support for the Genero BDL 
 ! scope="col"| Version
 ! scope="col"| Notes
 |-
+! scope="row"| 0.9.7.6
+|
+* Fixed various memory leaks that were causing the Visual Studio process to hold document data in memory even if they had been closed.
+|-
 ! scope="row"| 0.8.0
 |
 *Starting to add language preferences support. Right now, it really only allows the user to turn on/off the navigation drop-down for function list, but the plan is to align the language preferences more with what is supported in C# (as much as possible).
